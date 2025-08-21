@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agendamento de Conserto</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="home-screen" class="screen active">
+      <h1>Bem-vindo!</h1>
+      <p>Agende o conserto da sua geladeira de forma rápida e fácil.</p>
+      <div class="button-container">
+        <button id="login-btn" class="main-button">Login</button>
+        <button id="register-btn" class="main-button">Novo Cadastro</button>
+      </div>
+    </div>
+
+    <div id="register-screen" class="screen">
+      <h2>Novo Cadastro</h2>
+      <form id="register-form">
+        <div class="input-group">
+          <i class="fas fa-user icon"></i>
+          <input
+            type="text"
+            id="reg-name"
+            placeholder="Nome Completo"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-envelope icon"></i>
+          <input type="email" id="reg-email" placeholder="Email" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-phone icon"></i>
+          <input type="tel" id="reg-phone" placeholder="Telefone" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock icon"></i>
+          <input
+            type="password"
+            id="reg-password"
+            placeholder="Senha"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock icon"></i>
+          <input
+            type="password"
+            id="reg-confirm-password"
+            placeholder="Confirmar Senha"
+            required
+          />
+        </div>
+        <button type="submit" class="full-width-btn">Cadastrar</button>
+      </form>
+      <button id="back-to-home-register" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+    </div>
+    <div id="login-screen" class="screen">
+      <h2>Login</h2>
+      <form id="login-form">
+        <div class="input-group">
+          <i class="fas fa-envelope icon"></i>
+          <input type="email" id="login-email" placeholder="Email" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock icon"></i>
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Senha"
+            required
+          />
+        </div>
+        <button type="submit" class="full-width-btn">Entrar</button>
+      </form>
+      <button id="back-to-home-login" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+    </div>
+
+    <div id="services-screen" class="screen">
+      <h2>Serviços</h2>
+      <div class="service-card" data-service="Conserto de Geladeira">
+        <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+        <div class="service-info">
+          <h3>Conserto de Geladeira</h3>
+          <p>Reparo de problemas em refrigeradores.</p>
+        </div>
+      </div>
+      <button id="logout-btn" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i> Sair
+      </button>
+    </div>
+
+    <div id="schedule-screen" class="screen">
+      <h2>Agendar Serviço</h2>
+      <div id="service-title"></div>
+      <div id="calendar-container">
+        <div id="calendar-header">
+          <button id="prev-month-btn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div id="current-month-year"></div>
+          <button id="next-month-btn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        <div id="calendar-grid"></div>
+      </div>
+      <div id="time-selection">
+        <h3>Selecione o Horário:</h3>
+        <div id="time-slots"></div>
+      </div>
+      <form id="scheduling-form">
+        <div class="input-group">
+          <i class="fas fa-map-marker-alt icon"></i>
+          <input
+            type="text"
+            id="address"
+            placeholder="Seu Endereço Completo"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-comment-dots icon"></i>
+          <textarea
+            id="problem-info"
+            placeholder="Descreva o problema"
+            rows="4"
+            required
+          ></textarea>
+        </div>
+        <button type="submit" class="full-width-btn">Confirmar Dados</button>
+      </form>
+      <button id="back-to-services" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+    </div>
+
+    <div id="confirmation-screen" class="screen">
+      <h2>Confirmação</h2>
+      <div id="confirmation-summary">
+        <p><strong>Serviço:</strong> <span id="conf-service"></span></p>
+        <p><strong>Data:</strong> <span id="conf-date"></span></p>
+        <p><strong>Horário:</strong> <span id="conf-time"></span></p>
+        <p><strong>Endereço:</strong> <span id="conf-address"></span></p>
+        <p><strong>Descrição:</strong> <span id="conf-problem"></span></p>
+      </div>
+      <button id="confirm-schedule-btn" class="full-width-btn">Agendar</button>
+      <button id="back-to-schedule" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel de Agendamentos</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      #appointments-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .appointment-card {
+        background-color: #fafafa;
+        border: 1px solid #eee;
+        border-radius: var(--border-radius);
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .appointment-card h4 {
+        margin: 0;
+        color: var(--secondary-color);
+      }
+      .appointment-card p {
+        margin: 0;
+        text-align: left;
+        color: var(--text-color);
+      }
+      .appointment-card p strong {
+        color: var(--primary-color);
+      }
+      .actions-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        gap: 10px;
+      }
+      .action-btn {
+        padding: 8px 12px;
+        border: none;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        font-size: 14px;
+      }
+      .whatsapp-btn {
+        background-color: #25d366;
+        display: flex;
+        justify-content: center;
+        color: white;
+        flex: 1;
+      }
+      .whatsapp-btn:hover {
+        background-color: #128c7e;
+      }
+      .delete-btn {
+        background-color: #e74c3c;
+        color: white;
+        flex: 1;
+      }
+      .delete-btn:hover {
+        background-color: #c0392b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="screen active" style="gap: 15px">
+      <h2>Agendamentos Ativos</h2>
+      <div id="appointments-list">
+        <p style="text-align: center">Carregando agendamentos...</p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const appointmentsList = document.getElementById("appointments-list");
+
+        const fetchAppointments = async () => {
+          try {
+            const response = await fetch(
+              "http://localhost:3000/api/appointments"
+            );
+            const appointments = await response.json();
+
+            appointmentsList.innerHTML = "";
+
+            if (appointments.length === 0) {
+              appointmentsList.innerHTML =
+                "<p>Nenhum agendamento encontrado.</p>";
+              return;
+            }
+
+            appointments.forEach((appointment) => {
+              const card = document.createElement("div");
+              card.classList.add("appointment-card");
+              card.innerHTML = `
+                            <h4>${appointment.service}</h4>
+                            <p><strong>Cliente:</strong> ${appointment.clientName}</p>
+                            <p><strong>Email:</strong> ${appointment.clientEmail}</p>
+                            <p><strong>Telefone:</strong> ${appointment.clientPhone}</p>
+                            <p><strong>Data:</strong> ${appointment.date}</p>
+                            <p><strong>Horário:</strong> ${appointment.time}</p>
+                            <p><strong>Endereço:</strong> ${appointment.address}</p>
+                            <p><strong>Problema:</strong> ${appointment.problem}</p>
+                            <div class="actions-container">
+                                <a href="https://api.whatsapp.com/send?phone=${appointment.clientPhone}&text=Ol%C3%A1%20${appointment.clientName},%20estou%20entrando%20em%20contato%20sobre%20o%20agendamento%20de%20conserto%20de%20geladeira%20no%20dia%20${appointment.date}.%20Poderia%20confirmar%20se%20est%C3%A1%20tudo%20certo?" target="_blank" class="action-btn whatsapp-btn">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <button class="action-btn delete-btn" data-id="${appointment.id}">
+                                    <i class="fas fa-trash"></i> 
+                                </button>
+                            </div>
+                        `;
+              appointmentsList.appendChild(card);
+            });
+          } catch (error) {
+            appointmentsList.innerHTML =
+              "<p>Erro ao carregar os agendamentos. Verifique se o servidor está rodando.</p>";
+            console.error("Erro:", error);
+          }
+        };
+
+        // Adiciona o listener para os botões de exclusão
+        appointmentsList.addEventListener("click", async (e) => {
+          if (e.target.classList.contains("delete-btn")) {
+            const appointmentId = e.target.dataset.id;
+            if (confirm("Tem certeza que deseja excluir este agendamento?")) {
+              try {
+                const response = await fetch(
+                  `http://localhost:3000/api/appointments/${appointmentId}`,
+                  {
+                    method: "DELETE",
+                  }
+                );
+                const data = await response.json();
+                if (data.success) {
+                  alert("Agendamento excluído com sucesso!");
+                  e.target.closest(".appointment-card").remove(); // Remove o card do DOM
+                } else {
+                  alert("Erro ao excluir agendamento: " + data.message);
+                }
+              } catch (error) {
+                alert(
+                  "Erro ao se conectar com o servidor para excluir o agendamento."
+                );
+                console.error("Erro:", error);
+              }
+            }
+          }
+        });
+
+        fetchAppointments();
+      });
+    </script>
+  </body>
+</html>
